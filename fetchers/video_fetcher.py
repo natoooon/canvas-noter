@@ -21,8 +21,9 @@ _ffmpeg_dir: str | None = None
 
 
 def _find_ffmpeg_dir() -> str | None:
-    """Locate the folder containing ffmpeg.exe, even if it's not on PATH
-    (e.g. freshly installed via winget before a shell restart)."""
+    """Locate the folder containing ffmpeg, even if it isn't on PATH.
+    Handles Windows (winget) and macOS (Homebrew), where GUI-launched apps
+    often don't inherit the shell's PATH."""
     global _ffmpeg_dir
     if _ffmpeg_dir is not None:
         return _ffmpeg_dir or None
@@ -33,12 +34,17 @@ def _find_ffmpeg_dir() -> str | None:
         _ffmpeg_dir = str(Path(found).parent)
         return _ffmpeg_dir
 
-    # 2. Search common winget / install locations
+    # 2. Search common install locations per platform
     local = os.environ.get("LOCALAPPDATA", "")
     patterns = [
+        # Windows (winget / manual)
         os.path.join(local, "Microsoft", "WinGet", "Packages", "*FFmpeg*", "**", "bin", "ffmpeg.exe"),
         os.path.join(local, "Microsoft", "WinGet", "Links", "ffmpeg.exe"),
         r"C:\ffmpeg\bin\ffmpeg.exe",
+        # macOS (Homebrew — Apple Silicon and Intel) + Linux
+        "/opt/homebrew/bin/ffmpeg",
+        "/usr/local/bin/ffmpeg",
+        "/usr/bin/ffmpeg",
     ]
     for pat in patterns:
         matches = glob.glob(pat, recursive=True)

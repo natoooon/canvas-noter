@@ -1,0 +1,10 @@
+# Mac launchers and shell scripts MUST keep Unix (LF) line endings,
+# otherwise macOS bash fails with "bad interpreter: /bin/bash^M".
+*.command  text eol=lf
+*.sh       text eol=lf
+
+# Windows batch files use CRLF.
+*.bat      text eol=crlf
+
+# Normalise everything else to LF inside the repo.
+*          text=auto

@@ -21,12 +21,15 @@ Canvas login never leaves your machine.
 
 ---
 
+Works on **Windows** and **macOS**. (It can't run on iPhone or iPad — those can't
+run this kind of local app.)
+
 ## Setup (one time)
 
 ### 1. Install Python
 Download from [python.org/downloads](https://www.python.org/downloads/) and run the
-installer. **Tick "Add Python to PATH"** during install. That's the only thing you
-need to install yourself — the app installs everything else automatically.
+installer. On **Windows**, tick **"Add Python to PATH"** during install. That's the
+only thing you install yourself — the app installs everything else automatically.
 
 ### 2. Get the app
 Click the green **Code → Download ZIP** button on this page, then unzip it somewhere
@@ -36,16 +39,36 @@ easy like your Desktop.
 
 ## How to use it
 
-Double-click **`OPEN WEBSITE`**. The first run installs what it needs (a few minutes),
-then your browser opens with the dashboard. Keep the black window open while you use it.
+### On Windows
+Double-click **`OPEN WEBSITE.bat`**. The first run installs what it needs (a few
+minutes), then your browser opens with the dashboard. Keep the black window open
+while you use it.
 
+### On macOS
+The Mac versions are the **`.command`** files. The first time only, you need to allow
+them to run:
+
+1. Open the **Terminal** app
+2. Type `cd ` (with a space), then drag the `canvas-noter` folder onto the Terminal
+   window and press Enter
+3. Paste this and press Enter (makes the launchers runnable):
+   ```
+   chmod +x *.command
+   ```
+4. Now double-click **`OPEN WEBSITE.command`**. If macOS says it's from an
+   unidentified developer, right-click it → **Open** → **Open**.
+
+After that first time, just double-click whenever you want.
+
+### What you'll see (both platforms)
 - **Download tab** — log into Canvas in the pop-up, pick your courses, done
 - **Transcribe tab** — drop in lecture videos to get transcripts
 - **Add files tab** — file your own PDFs/notes under a class and week
 - **Library** — browse everything, with search at the top
 
-There are also one-click helpers: `START HERE` (download via a simple terminal),
-`TRANSCRIBE VIDEOS`, and `DIAGNOSE READINGS` (troubleshooting).
+There are also one-click helpers for each platform: `START HERE` (download via a
+simple terminal), `TRANSCRIBE VIDEOS`, and `DIAGNOSE READINGS` (troubleshooting) —
+use the `.bat` versions on Windows, the `.command` versions on Mac.
 
 ---
 
