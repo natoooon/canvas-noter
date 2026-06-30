@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────────────────────
+# PERSONAL LOGIN & SECRETS — these must NEVER be uploaded
+# ─────────────────────────────────────────────────────────────
+.env
+cookies.txt
+auth_state.json
+
+# Your own downloaded course content (private to you)
+notes/
+VIDEOS TO TRANSCRIBE/
+
+# Generated caches & logs
+.search_cache/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.setup_done
+server.log
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
